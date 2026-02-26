@@ -106,4 +106,40 @@ class LinkedList
     @head = @head.next
     removed_obj
   end
+
+  def return_keys
+    keys_arr = []
+    current_node = @head
+
+    until current_node.nil?
+      keys_arr << current_node.key
+      current_node = current_node.next
+    end
+
+    keys_arr
+  end
+
+  def return_values
+    values_arr = []
+    current_node = @head
+
+    until current_node.nil?
+      values_arr << current_node.value
+      current_node = current_node.next
+    end
+
+    values_arr
+  end
+
+  def key?(key)
+    current_node = @head
+
+    until current_node.nil?
+      return true if current_node.key == key
+
+      current_node = current_node.next
+    end
+
+    false
+  end
 end
